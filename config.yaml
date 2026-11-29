@@ -140,6 +140,12 @@ mcp:
     backendAuth:
       key:
         value: $GITHUB_MCP_PAT
+    # Least privilege for agents: only these GitHub tools can be listed or called.
+    # Everything else (merge_pull_request, delete_file, fork_repository, ...) is denied
+    # at the gateway, even though the token itself could do more.
+    mcpAuthorization:
+      rules:
+      - allow: 'mcp.tool.name in ["issue_write", "create_branch", "create_or_update_file", "create_pull_request", "get_file_contents"]'
   targets:
   - name: github
     mcp:
