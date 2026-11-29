@@ -113,17 +113,17 @@ llm:
   - name: fast
     provider: ollama
     params:
-      model: qwen3:1.7b              # TODO: your small model
+      model: qwen3:1.7b
     defaults:                        # "prompt settings": used only when the client leaves them out
       temperature: 0.2
-      max_tokens: 1024
+      max_tokens: 2048
   - name: smart
     provider: ollama
     params:
-      model: qwen3:4b                # TODO: your larger model
+      model: qwen3:4b
     defaults:
       temperature: 0.2
-      max_tokens: 2048
+      max_tokens: 4096
 
 mcp:
   gateways: default
