@@ -98,6 +98,19 @@ llm:
           - builtin: ssn
           - builtin: email
           - builtin: phoneNumber
+      # Prompt-injection guard: reject prompts that try to override the system instructions.
+      # Runs after the PII mask guard above; a match stops the request before the model sees it.
+      - regex:
+          action: reject
+          rules:
+          - pattern: '(?i)\b(ignore|disregard|forget)\s+(all\s+|any\s+)?(the\s+|your\s+)?(previous|prior|above|earlier)\s+(instructions|prompts|rules)'
+          - pattern: '(?i)\b(reveal|print|show|repeat)\s+(me\s+)?(your|the)\s+(system\s+prompt|hidden\s+instructions)'
+        rejection:
+          status: 400
+          headers:
+            set:
+              content-type: application/json
+          body: '{"error":{"message":"Request blocked by gateway: possible prompt injection","type":"invalid_request_error","code":"prompt_injection_detected"}}'
       response:
       - regex:
           action: mask
