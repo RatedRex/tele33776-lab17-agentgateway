@@ -61,10 +61,10 @@ llm:
     apiKey:
       mode: strict
       keys:
-      - keyHash: sha256:TODO_REPLACE_WITH_HASH_OF_CLAUDE_KEY
+      - keyHash: sha256:46327a90b6028c0698ddaa8b53082e50d9f8822c8595c074c9b94fe69f99bf68
         metadata:
           name: claude-code          # budgets require metadata.name
-          user: TODO_your_student_id
+          user: 991409934
         allowedModels: ["fast", "smart"]
         budgets:
         - name: daily-usd
@@ -74,10 +74,10 @@ llm:
           window:
             rolling: 24h
           onBudgetExceeded: Block
-      - keyHash: sha256:TODO_REPLACE_WITH_HASH_OF_PI_KEY
+      - keyHash: sha256:0e8d9e3fc89d6188520ce4acbeb01df6da17c4a9c49f879a93a148db6b512fbb
         metadata:
           name: pi
-          user: TODO_your_student_id
+          user: 991409934
         allowedModels: ["fast", "smart"]
         budgets:
         - name: daily-tokens
@@ -132,10 +132,10 @@ mcp:
     apiKey:
       mode: strict
       keys:
-      - keyHash: sha256:TODO_REPLACE_WITH_HASH_OF_MCP_KEY
+      - keyHash: sha256:a9e3f008ca07e68b9401f2e072677738134979ec3dfcb5f4779d4283380dc262
         metadata:
           name: mcp-client
-          user: TODO_your_student_id
+          user: 991409934
     # ...and the gateway, not the harness, holds the GitHub token.
     backendAuth:
       key:
