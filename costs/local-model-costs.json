@@ -4,11 +4,17 @@
       "models": {
         "qwen3:1.7b": {
           "name": "Qwen3 1.7B (local, made-up price)",
-          "rates": { "input": "0.40", "output": "1.20" }
+          "rates": {
+            "input": "0.04",
+            "output": "0.14"
+          }
         },
         "qwen3:4b": {
           "name": "Qwen3 4B (local, made-up price)",
-          "rates": { "input": "1.00", "output": "3.00" }
+          "rates": {
+            "input": "0.09",
+            "output": "0.32"
+          }
         }
       }
     }
