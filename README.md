@@ -12,10 +12,6 @@
 | Models | `fast` = qwen3:1.7b, `smart` = qwen3:4b (Ollama 0.40.19, 32K context) |
 | Harnesses | Claude Code 2.1.332, Pi 1.7.0 |
 
-**Why these two models.** Both qwen3 models support tool calling, which Part 6 needs, and both fit the
-PDF's 16 GB row. On this CPU, `fast` generates about 18 tokens/s and `smart` about 7.7 tokens/s
-(measured with `ollama run --verbose`).
-
 I picked qwen3:1.7b as `fast` and qwen3:4b as `smart` because both support tool calling, which
 the coding harnesses and the GitHub MCP server need, and both are on the lab's 16 GB row. On this
 CPU-only laptop, fast generates about 18 tokens/s and smart about 7.7 tokens/s, so fast is the
@@ -202,7 +198,7 @@ Claude Code uses `harness/claude-code/claude-env.sh` (reads the key from `.env`)
 
 Observed limitations on this CPU-only laptop:
 - Claude Code 2.1.332's `/model` picker listed only `fast` (as a custom Haiku slot), although the
-  gateway's `/v1/models` returns both `fast` and `smart`. Smart was exercised with curl (Fig 17.5) and Pi (Fig 17.10).
+  gateway's `/v1/models` returns both `fast` and `smart`. Claude Code still reached smart when started with claude --model smart: Fig 17.11-b shows a claude-code request on smart (qwen3:4b) that returned 200.
 - Claude Code's first request is about 10,650 tokens and took about 6 minutes on `fast`. Some requests
   hit Claude Code's client timeout (about 300 s) and were retried.
 
@@ -461,8 +457,7 @@ such as base64, or instructions hidden in a file or tool result, which this guar
 The GitHub MCP server offered 39 tools, including merge_pull_request, delete_file and
 create_repository, far more than the agent needs. An agent that is tricked or confused could
 merge unreviewed code or delete files. The allowlist applies least privilege at the gateway: only
-the 5 tools I approved exist for the client, whatever the model decides. A side benefit is
-smaller prompts, so small models choose the right tool more often.
+the 5 tools I approved exist for the client, whatever the model decides.
 
 
 **Source:** [agentgateway MCP authorization](https://agentgateway.dev/docs/standalone/latest/documentation/mcp/mcp-authz/),
@@ -513,7 +508,6 @@ it to one repository.
 - Harness configs read keys from the environment: `claude-env.sh` sources `.env`, Pi's `models.json` uses `"$AGW_PI_KEY"`,
   and Claude Code's MCP header was added with local scope (stored in `~/.claude.json`, outside the repo).
 - The GitHub token is fine-grained: one repository, three permissions, 30 days (Fig 17.12).
-- The automation agent ran with a guard hook that blocks commands which would print `.env` or keys.
 - GitHub secret scanning and push protection: **both enabled** on this repository (checked with
   `gh api repos/RatedRex/tele33776-lab17-agentgateway --jq .security_and_analysis`).
 - History check (`scripts/history-check.sh`, searches the whole git history):
